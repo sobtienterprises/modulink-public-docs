@@ -1,6 +1,6 @@
 # Install and use Vibi R1
 
-**Draft for operator rehearsal.** Signed-kit installation and independent rehearsal are pending. Use the configured Basestation and Vibi R1 released for your site. Confirm the firmware, station software and Machine Monitoring features in your handover.
+**Draft for operator rehearsal.** Signed R1 firmware has completed a single-probe bench run. The independent installation and appliance rehearsal are pending. Use the configured Basestation and Vibi R1 released for your site. Confirm the firmware, station software and Machine Monitoring features in your handover.
 
 - [Commission a point](#commission-one-point)
 - [Inspect and export a spectrum](#inspect-and-export-reported-spectra)
@@ -35,11 +35,11 @@ Obtain the station address, installer and operator access, and support contact.
 
 1. Open **Live Data → Vibi Basic**. Watch at least two successive report numbers from this device and session. Check X, Y and Z for AC RMS acceleration, absolute peak acceleration and a spectrum.
 2. Record the interval, sample number, revision, receipt time and valid-bin coverage. A recent summary can arrive while parts of the spectrum are still missing.
-3. If your handover specifies paired temperatures, verify the time and quality of [both readings](#read-the-two-temperatures). Enter any missing measurement in the [installation record](../reference/installation-record.md) before accepting the point.
+3. Verify the time and quality of [both readings](#read-the-two-temperatures). Enter any missing measurement in the [installation record](../reference/installation-record.md) before accepting the point.
 
 ## Read the two temperatures
 
-The paired-temperature firmware and Core decoder are candidates. The two sensors have been read on a bench unit and the Core path has been tested with fixtures. Acceptance requires fresh readings from your released unit in **Devices → Live Data**. Use **Telemetry History** to check whether each stream advances.
+Signed R1 firmware 0.1.4 delivered both temperatures to Core in each of 11 consecutive 30-second bench reports. At your installation, open **Devices → Live Data** for the DevEUI on the puck. Check that each temperature has a fresh receipt and advances in **Telemetry History**.
 
 ### Machine temperature
 
@@ -60,7 +60,7 @@ Treat each channel independently. A fresh ambient reading can accompany a discon
 
 ## Review a machine and record the outcome
 
-Open **Vibi → Station probes** on a station with the Skill enabled. Under **Registered device**, select the installed unit. For each axis, check the observation time, quality and valid-bin count. The 10–100 Hz and 1000–3000 Hz values summarize power in those bands. **Incomplete band** means the required bins could not support a value. The **Demo fleet** contains simulated machines and service records.
+Open **Vibi** in the station’s Skills menu. In **Machine Monitoring → Station probes**, use **Registered device** to select the unit you matched in Devices. With the probe powered down, its last timestamp stays fixed. After power returns, look for the next report before reviewing the machine. For each axis, check the observation time, quality and valid-bin count. The 10–100 Hz and 1000–3000 Hz values summarize power in those bands. **Incomplete band** means the required bins could not support a value. The **Simulated fleet** link opens example machines and service records.
 
 The read-only station view can report **unassessed**. Use the approved reference from the maintenance log. A candidate Machine Monitoring workflow adds state-specific reference versions and inspection suggestions. On a station released with that workflow, confirm the selected machine, operating state, reference version and evidence before acting on a suggestion. If there is no matching reference or coverage, record “insufficient evidence” and collect another comparable interval.
 
