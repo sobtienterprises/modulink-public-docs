@@ -1,30 +1,53 @@
 # Install and use Vibi R1
 
-**Draft for operator rehearsal.** Use this guide with a configured Basestation and a Vibi R1 released for your site by Modulink. The signed-kit installation and independent operator rehearsal are pending. Ask your installer which firmware, station software and Machine Monitoring features your handover covers.
+**Draft for operator rehearsal.** Signed-kit installation and independent rehearsal are pending. Use the configured Basestation and Vibi R1 released for your site. Confirm the firmware, station software and Machine Monitoring features in your handover.
+
+- [Commission a point](#commission-one-point)
+- [Inspect and export a spectrum](#inspect-and-export-reported-spectra)
+- [Recover a reading](#recover-a-reading)
 
 ## Check the kit and mount
 
-1. Match the enclosed R1 and its 16-character device identifier (DevEUI) to the handover. Check the specified power supply and lead, mount and attachment instructions, antenna and coax, external temperature probe and its attachment. Confirm which items the site supplies. Obtain the station address, access for the installer and operator, and the support contact.
-2. Agree on one fixed measurement point with the equipment owner. Record the machine, panel or housing, and how the sensor axes face relative to the machine. Two points on the same machine can give different spectra. If the mounting method, axis orientation or supply specification is missing, resolve it with the installer before fitting the unit.
-3. With the equipment safe to approach under the site's procedures, fit the enclosure to the approved stationary surface using the supplied mount instructions. Check that it sits firmly. Secure the external probe at the specified machine contact point. Route its lead and the antenna cable clear of moving parts, hot surfaces and service access. Follow the kit instructions for antenna connection and power.
-4. Photograph the point, case orientation and probe contact with the site owner's permission. Record the mount method and photo reference so another technician can reproduce the position after service.
+Match the R1 label's 16-character device identifier (DevEUI) to the handover. Check the packing list and confirm who supplies each item.
+
+- Specified power supply and lead
+- Enclosure mount and its fitting instructions
+- Antenna and coax cable
+- External temperature probe and its attachment
+
+Obtain the station address, installer and operator access, and support contact.
+
+1. **Choose the point.** With the equipment owner, identify a fixed panel or housing. Record the machine, location and sensor-axis orientation. Resolve any missing mount, orientation or supply specification before fitting the unit.
+2. **Fit the enclosure.** Make the equipment safe to approach under site procedures. Follow the supplied mount instructions and check the enclosure sits firmly on the approved stationary surface.
+3. **Attach the probe and route the leads.** Secure the probe to the specified machine contact point. Keep the leads clear of moving parts, hot surfaces and service access. Follow the kit instructions for antenna connection and power.
+4. **Record the position.** With permission, photograph the point, orientation and probe contact. Save the mount method and photo reference so the placement can be reproduced after service.
 
 ## Commission one point
 
-1. Open the supplied [Basestation](../hardware/basestation.md). Have the station administrator confirm radio registration for the label DevEUI and Vibi profile. In **Devices**, match that identifier, even if another unit has the same display name. After power-up, wait for the authenticated device announcement. A registration row or radio join alone can appear before any measurements.
-2. Open the device's **Configuration** tab. If there is already an effective acquisition configuration, check it against the handover. On a new unit, the administrator can choose **Create acquisition draft** when offered. Its defaults are acquisition enabled, a 30-second interval and ±4 g. Confirm the site's approved values.
-3. When the device is available, the administrator selects **Review configuration application**, checks the settings and deadline, confirms **Allow Core to apply these acquisition settings**, then selects **Apply reviewed configuration**. Use **Check original request status** to follow the same request. After the device reports application, refresh configuration and check the effective settings. If the request is rejected or times out, record the status and consult the installer.
-4. Open **Live Data → Vibi Basic**. Watch at least two successive report numbers from this device and session. Check X, Y and Z for AC RMS acceleration, absolute peak acceleration and a spectrum. Record the interval, sample number, revision, receipt time and valid-bin coverage. A recent summary can arrive while parts of the spectrum are still missing.
-5. For a handover specifying paired temperatures, verify the two readings below, including their times and quality, before accepting the point. Record any missing measurement in the [installation record](../reference/installation-record.md).
+### Administrator setup
+
+1. Open the supplied [Basestation](../hardware/basestation.md). Confirm radio registration for the label DevEUI and Vibi profile. Match the identifier in **Devices** and wait for the authenticated device announcement after power-up. A similarly named unit or a radio join alone cannot confirm this point is reporting.
+2. In **Configuration**, check the effective acquisition settings against the handover. If they already match, proceed to the operator checks. On a new unit, choose **Create acquisition draft** when offered. Its defaults are acquisition enabled, a 30-second interval and ±4 g.
+3. To apply the approved settings, select **Review configuration application**. Check settings and deadline, confirm **Allow Core to apply these acquisition settings**, then select **Apply reviewed configuration**.
+4. Use **Check original request status** to follow that request. When the device reports application, refresh and verify the effective settings. Record a rejection or timeout and consult the installer.
+
+### Operator acceptance
+
+1. Open **Live Data → Vibi Basic**. Watch at least two successive report numbers from this device and session. Check X, Y and Z for AC RMS acceleration, absolute peak acceleration and a spectrum.
+2. Record the interval, sample number, revision, receipt time and valid-bin coverage. A recent summary can arrive while parts of the spectrum are still missing.
+3. If your handover specifies paired temperatures, verify the time and quality of [both readings](#read-the-two-temperatures). Enter any missing measurement in the [installation record](../reference/installation-record.md) before accepting the point.
 
 ## Read the two temperatures
 
 The paired-temperature firmware and Core decoder are candidates. The two sensors have been read on a bench unit and the Core path has been tested with fixtures. Acceptance requires fresh readings from your released unit in **Devices → Live Data**. Use **Telemetry History** to check whether each stream advances.
 
-| Stream | What it measures | What to check |
-| --- | --- | --- |
-| Machine temperature (`machine_temperature`, °C) | The external DS18B20 at the documented machine contact point. | Check contact, timestamp, sensor age and quality. A disconnected probe should leave this channel without a value. |
-| Ambient temperature (`ambient_temperature`, °C) | The STM32 package inside the enclosure. Enclosure conditions and electronics heating affect this reading. | Compare with a nearby air thermometer during commissioning and record placement and difference. Use the site-qualified interpretation for air temperature. |
+### Machine temperature
+
+`machine_temperature` (°C) comes from the external DS18B20 at the machine contact point. Check the contact, timestamp, sensor age and quality. If the probe is disconnected, this channel should have no value.
+
+### Ambient temperature
+
+`ambient_temperature` (°C) comes from the STM32 package inside the enclosure. Enclosure conditions and electronics heating affect it. During commissioning, compare it with a nearby air thermometer and record the placement and difference. Use the site's qualified interpretation for air temperature.
 
 Treat each channel independently. A fresh ambient reading can accompany a disconnected machine probe. A stale value describes an earlier measurement. A valid 0 °C is a reading. Preserve the quality reason for an unavailable value and leave its numeric field blank.
 
@@ -32,7 +55,7 @@ Treat each channel independently. A fresh ambient reading can accompany a discon
 
 1. Ask the machine owner to identify a known-good run. Give the reference a name and version. Record the device, mount and orientation, applied settings, machine state, speed, load and program. Use the maintenance log for the reference and service notes.
 2. Start before the run and continue through the return to idle. Note times with the time zone as the machine changes state. On a washer, for example, mark idle, acceleration, stable spin and stop. Label a report that spans two phases as a transition. If you cannot align a receipt with the actual phase, label it unknown.
-3. Save complete, fresh X/Y/Z readings from repeated intervals in each stable state you intend to compare. Use the spectrum export below. Keep the sample identities, coverage and both temperature records with the operator's state notes. Exclude clipped, partial or stale intervals from the reference. Record where coverage was insufficient.
+3. Save complete, fresh X/Y/Z readings from repeated intervals in each stable state you intend to compare. Use the [spectrum export](#inspect-and-export-reported-spectra). Keep the sample identities, coverage and both temperature records with the operator's state notes. Exclude clipped, partial or stale intervals from the reference. Record where coverage was insufficient.
 4. Have the machine owner approve the representative intervals. Compare later runs at the same point, orientation, speed and load. A quieter wash followed by a louder spin is a reason to select a different reference. After remounting or changing acquisition settings, collect and approve a new version.
 
 ## Review a machine and record the outcome
@@ -53,13 +76,32 @@ For a repeated change in a matched state, open the device spectrum and identify 
 
 ## Recover a reading
 
-| Observation | Operator action and recovery check |
-| --- | --- |
-| The station cannot be opened | Check station power, site network and the address in the handover. Follow [Basestation troubleshooting](../reference/support-and-troubleshooting.md). |
-| The device is listed but has no fresh report | Match the label DevEUI, check the approved supply and external antenna connection, and ask the station administrator to confirm Vibi registration, a fresh uplink and effective configuration. Check that two new sample numbers arrive. |
-| **Stale data** or the same old sample | Read the receipt age and effective interval. The Vibi Basic warning appears when age exceeds the greater of 90 seconds and two expected intervals. Use history to identify the last good receipt. Resume comparison after new usable samples arrive. |
-| Recent report with blank bins, incomplete band or missing RMS | Inspect each axis and the stream's quality details. Record missing, invalid, clipped or conflicting data. Refresh history and record the new revision if coverage improves. Keep a valid numeric zero as zero. |
-| One temperature is missing or stale | Check that the handed-over versions include paired temperatures. Inspect that channel's quality and the accessible probe attachment or connection under site procedures. Verify fresh readings on both channels separately. |
-| A restart or update was interrupted | Record the last receipt, device identity, configuration status and any update message. Follow only the restart procedure provided for this kit. After service, match the device and effective configuration again, record the new session if it changed, and repeat the commissioning checks. Contact Modulink for signed-image recovery or if the unit remains offline. |
+### The station will not open
+
+Check station power, site network and the address in the handover. Follow [Basestation troubleshooting](../reference/support-and-troubleshooting.md).
+
+### The device is listed but has no fresh report
+
+Match the label DevEUI. Check the approved supply and external antenna connection. Ask the administrator to confirm Vibi registration, a fresh uplink and the effective configuration. Verify that two new sample numbers arrive.
+
+### Vibi Basic shows stale data
+
+Check receipt age and effective interval. **Stale data** appears when the age exceeds the greater of 90 seconds and two expected intervals. Find the last good receipt in history. Resume comparison when new usable samples arrive.
+
+### A recent report has gaps
+
+For blank bins, an incomplete band or missing RMS, inspect each axis and its quality details. Record missing, invalid, clipped or conflicting data. Refresh history and record the new revision if coverage improves. Preserve a valid numeric zero.
+
+### One temperature is missing or stale
+
+Confirm the installed versions support paired temperatures. Inspect the affected channel's quality. For the machine channel, check the accessible probe attachment or connection under site procedures. Verify fresh readings on both channels separately.
+
+### A restart or update was interrupted
+
+1. Record the last receipt, device identity, configuration status and any update message.
+2. Follow the restart procedure supplied for this kit. Contact Modulink for signed-image recovery or if the unit remains offline.
+3. After service, match the device and effective configuration again. Record the new session if it changed and repeat the [operator acceptance checks](#operator-acceptance).
+
+### Contact support
 
 Use the support contact in your handover. Include machine and point, versions, time zone, last good sample and revision, first affected receipt, a description of what changed, and the authorized screenshots or CSV that show the problem. Keep credentials and device keys out of attachments.
