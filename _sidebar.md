@@ -8,6 +8,7 @@
   - [Agri](/hardware/agri.md)
 
 - Workflows
+  - [Install and Use Vibi R1](/workflows/use-vibi.md)
   - [Plan a Deployment](/workflows/plan-a-deployment.md)
   - [Set Up a Basestation](/workflows/set-up-a-basestation.md)
   - [Commission a Terminal](/workflows/commission-a-terminal.md)
