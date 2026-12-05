@@ -17,6 +17,7 @@ complete product-specific field installation instructions and acceptance evidenc
 | [Indi Wi-Fi](hardware/indi-wifi.md) | Wi-Fi | Connects industrial instruments and compatible control interfaces. |
 | [Indi LoRa](hardware/indi-lora.md) | LoRaWAN | Connects line-powered industrial equipment at low data rates. |
 | [Agri](hardware/agri.md) | LoRaWAN | Monitors soil conditions and controls one latching irrigation valve. |
+| [Vibi R1](workflows/use-vibi.md) | LoRaWAN | Monitor machine vibration. Draft installation and operator guide. |
 
 ## Start here
 

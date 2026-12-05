@@ -10,6 +10,7 @@ getmodulink.com.
 | Indi LoRa | Current product information |
 | Indi LoRa (Legacy) | Existing-installation guidance only |
 | Agri | Current product information |
+| [Vibi R1](../workflows/use-vibi.md) | Draft. Signed-kit commissioning and independent operator rehearsal pending. |
 
 ## Review rule
 
