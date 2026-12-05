@@ -64,15 +64,34 @@ Open **Vibi** in the station’s Skills menu. In **Machine Monitoring → Statio
 
 The read-only station view can report **unassessed**. Use the approved reference from the maintenance log. A candidate Machine Monitoring workflow adds state-specific reference versions and inspection suggestions. On a station released with that workflow, confirm the selected machine, operating state, reference version and evidence before acting on a suggestion. If there is no matching reference or coverage, record “insufficient evidence” and collect another comparable interval.
 
-For a repeated change in a matched state, open the device spectrum and identify the affected axis and frequency range. Ask the maintenance technician to inspect under site procedures. Enter the time, device, state/load, reference version, sample and revision, changed band, quality, technician's observation, action and follow-up reading in the service record. An entry such as “mount loose, refitted, new reference required” distinguishes what the technician saw from a possible cause suggested by a chart.
+For a repeated change in a matched state, inspect the spectrum for the reviewed report and record the affected axis and frequency range. Ask the maintenance technician to inspect under site procedures. Enter the time, device, state/load, reference version, sample and revision, changed band, quality, technician's observation, action and follow-up reading in the service record. An entry such as “mount loose, refitted, new reference required” distinguishes what the technician saw from a possible cause suggested by a chart.
 
 ## Inspect and export reported spectra
 
-1. In **Devices → Live Data → Vibi Basic**, read **Latest measurement** for the newest receipt age and XYZ coverage. AC RMS gives the changing acceleration level in g. Absolute peak gives the largest absolute acceleration during the interval. The peak *PSD* in Vibi Basic identifies the strongest received frequency bin in g²/Hz.
-2. Use **Axis** to choose X, Y or Z and **Sample** to choose the receipt of interest. **Magnitude** combines the axes and needs usable data from all three at that bin. Under **Power spectral density**, move **Frequency bin** to read the lower and upper frequency edges and linear PSD. Report the range shown. A single bin can include several sources of vibration.
-3. Read **Spectral history** from left to right in receipt time and bottom to top in frequency. Color shows PSD in dB. A blank bin means the value is unavailable. **Show waterfall** displays successive spectra with frequency across each trace. Receipt time can lag acquisition, especially around a change of machine state.
-4. Select **Export selected spectrum CSV**. Match the receipt time, source epoch, capture session, sample number, revision and axis in the file to your chosen reading before attaching it to a service note. The export contains reported frequency bins and quality; a time-domain waveform cannot be recovered from it.
-5. A late packet can revise the same sample. After **Refresh history**, recheck the selection and exported identity. In the candidate with the history fix, selection follows the same sample to its new revision and an out-of-window selection has no export. On earlier versions, reselect the receipt explicitly. Discard any mismatched export.
+### Open the report from Machine Monitoring
+
+The report link requires both the Machine Monitoring and Vibi Basic candidate updates. Check your station handover for availability.
+
+1. In **Machine Monitoring → Station probes**, choose the physical Vibi under **Registered device**. Match its DevEUI to the unit on the machine.
+2. Expand **Recent inspections, references, panel observations and findings**. Find the event you reviewed and select **Inspect spectrum for report …** beside its report number and revision. The same link appears under **Last reviewed report**. A panel-only observation has no associated sample.
+3. In **Vibi Basic**, read **Opened from report …, reviewed at revision …**. The report is already selected in a 30-minute window around its first receipt. Leave **Sample** on that report and choose X, Y or Z under **Axis**.
+4. Select **Export selected spectrum CSV**. Verify the report number (`sample_number`), revision (`sample_revision`) and axis in the file. Keep the receipt time, source epoch and capture session with your service note so a later report with the same number can be distinguished.
+
+**If the revision changed**, the page also says **Core now shows revised data at revision …**. The CSV contains that newer revision of the same report. Record both the revision originally reviewed and the revision exported.
+
+**If the reviewed spectrum is unavailable**, Core may retain only an earlier revision, or the matching report may be missing from history. The reviewed selection has no export. Record the unavailable report number and revision. **Open latest spectrum in Vibi Basic** and **Back to latest measurements** take you to current readings. A current reading or a neighboring report cannot stand in for the reviewed sample.
+
+### Find a report manually on an older station
+
+1. Note the event's device, report number, revision and receipt time with its time zone. In **Devices**, select the same physical unit. Use **Telemetry History** to locate the receipt if needed, then open **Live Data → Vibi Basic**.
+2. If the receipt falls outside the displayed history and your version offers **History window**, set **Window ending (local time)** so the receipt falls inside the preceding 30 minutes. Select **Show window**.
+3. Under **Sample**, choose the matching report and receipt. Choose **Axis**, then **Export selected spectrum CSV**. Check the epoch, session, sample number, revision and axis against the event, including after **Refresh history**. If you cannot match the report, record the gap and leave the export out of the service note.
+
+### Read the spectrum
+
+- **Frequency bin** shows the frequency range and linear power spectral density (PSD) in g²/Hz. **Magnitude** combines usable X, Y and Z data in that bin. Record the range shown, since several vibration sources can fall within it.
+- **Spectral history** runs from left to right in receipt time and bottom to top in frequency. Color shows measured PSD in dB. A blank bin is unavailable. Where the legend marks clipping or saturation, the bin has no measured PSD. **Show waterfall** displays successive spectra with frequency across each trace. Receipt time can lag acquisition around a change of machine state.
+- In **Latest measurement**, AC RMS describes changing acceleration in g. Absolute peak is the largest absolute acceleration during the interval. Peak XYZ spectral density identifies the strongest received frequency bin in g²/Hz. A spectrum CSV contains frequency bins and their quality. It cannot reconstruct the time-domain waveform.
 
 ## Recover a reading
 
