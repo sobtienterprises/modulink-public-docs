@@ -1,6 +1,6 @@
 # Install and use Vibi R1
 
-**Draft for operator rehearsal.** Signed R1 firmware has completed a single-probe bench run. The independent installation and appliance rehearsal are pending. Use the configured Basestation and Vibi R1 released for your site. Confirm the firmware, station software and Machine Monitoring features in your handover.
+**Draft installation and operator guide.** An independent operator used an ordinary station account to find a reviewed appliance report and export its spectrum. Hands-on installation and recovery still await independent rehearsal. Confirm the kit, firmware, station software and Machine Monitoring features in your site handover.
 
 - [Commission a point](#commission-one-point)
 - [Inspect and export a spectrum](#inspect-and-export-reported-spectra)
@@ -72,10 +72,13 @@ For a repeated change in a matched state, inspect the spectrum for the reviewed 
 
 The report link requires both the Machine Monitoring and Vibi Basic candidate updates. Check your station handover for availability.
 
-1. In **Machine Monitoring → Station probes**, choose the physical Vibi under **Registered device**. Match its DevEUI to the unit on the machine.
+1. In **Machine Monitoring → Station probes**, choose the physical Vibi under **Registered device**. If two probes have the same name, use the last four characters shown in the picker to find yours. Confirm the full DevEUI in **Devices** against the label on the unit.
 2. Expand **Recent inspections, references, panel observations and findings**. Find the event you reviewed and select **Inspect spectrum for report …** beside its report number and revision. The same link appears under **Last reviewed report**. A panel-only observation has no associated sample.
 3. In **Vibi Basic**, read **Opened from report …, reviewed at revision …**. The report is already selected in a 30-minute window around its first receipt. Leave **Sample** on that report and choose X, Y or Z under **Axis**.
-4. Select **Export selected spectrum CSV**. Verify the report number (`sample_number`), revision (`sample_revision`) and axis in the file. Keep the receipt time, source epoch and capture session with your service note so a later report with the same number can be distinguished.
+4. Scroll down past **Power spectral density**. Just below the **Frequency bin** slider, select **Export selected spectrum CSV**. The file contains the bins for the selected axis, including each bin’s frequency range and quality.
+5. Open the completed download, `vibi-spectrum.csv`. Match `sample_number`, `sample_revision` and `axis` to the report on screen. Keep the file with your service note. Its receipt time, source epoch and capture session distinguish reports that reuse the same number.
+
+![Vibi Basic on a phone. Export selected spectrum CSV sits between the Frequency bin slider and the Spectral history heading. Below it, diagonal stripes mark clipped or saturated readings.](../assets/screenshots/vibi-spectrum-export.png)
 
 **If the revision changed**, the page also says **Core now shows revised data at revision …**. The CSV contains that newer revision of the same report. Record both the revision originally reviewed and the revision exported.
 
