@@ -6,7 +6,6 @@ history, and user access.
 
 ## What it connects
 
-- Indi Wi-Fi terminals through your site network.
 - Indi LoRa and Agri terminals through the on-site LoRaWAN network.
 - Your database or business application through the API, when included in your
   deployment scope.

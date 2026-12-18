@@ -8,7 +8,6 @@ Plan the system before you order equipment or start field work.
 - Each terminal, its approved power source, and its matching harness or connector drawing.
 - The installed sensor's data sheet and any configured analog output endpoints.
 - A small flat-blade screwdriver, wire stripper, DC voltmeter, and approved wire connectors.
-- A phone or laptop with Wi-Fi for Indi Wi-Fi setup.
 - A monitor, keyboard, and mouse if the Basestation needs desktop Wi-Fi setup.
 - A loop calibrator when precision verification is required by the commissioning plan.
 - Site network information, product/profile mapping, and a private credential handover.
@@ -24,9 +23,9 @@ and installation location. Include a clear photo of its nameplate and terminals.
 
 ## 2. Choose the connection
 
-Use Indi Wi-Fi for equipment inside reliable site Wi-Fi coverage. Use Indi LoRa
-for line-powered, distributed industrial equipment that sends low data rates.
-Use Agri for battery-powered soil monitoring and latching irrigation valves.
+Use Indi LoRa for line-powered, distributed industrial equipment that sends low
+data rates. Use Agri for battery-powered soil monitoring and latching
+irrigation valves.
 
 ## 3. Check power and network access
 

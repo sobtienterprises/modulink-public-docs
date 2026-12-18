@@ -5,11 +5,21 @@ getmodulink.com.
 
 | Product | Status |
 | --- | --- |
-| Modulink Basestation | Current product information |
-| Indi Wi-Fi | Current product information |
-| Indi LoRa | Current product information |
+| Modulink Basestation | Current v1.0 product information |
+| Indi LoRa (R7) | Current v1.0 product information |
 | Indi LoRa (Legacy) | Existing-installation guidance only |
-| Agri | Current product information |
+| Agri | Current v1.0 product information |
+| Indi Wi-Fi (R5 and reserved R9) | Excluded from v1.0 release scope (not supported) |
+
+## v1.0 scope exclusions
+
+The following capabilities are explicitly excluded from Modulink v1.0 release
+qualification:
+
+- Indi Wi-Fi (Modulink R5 and unimplemented/reserved Modulink R9)
+- Customer-facing MQTT brokers
+- Bidirectional cloud synchronization
+- Conversational Module Creator
 
 ## Review rule
 

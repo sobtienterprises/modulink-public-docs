@@ -54,8 +54,7 @@ deliverable is supplied and its acceptance check passes.
   fresh-install acceptance record are still outstanding; a setup page does not
   establish that a new site reaches an accepted irrigation view.
 - [ ] **G8 — Sensor calibration and acceptance limits.** Hardware/metrology owner:
-  identify board calibration supplied with current Indi Wi-Fi and the approved
-  Core mapping/calibration path for each product. Supply numeric tolerances and
+  identify the approved Core mapping/calibration path for each v1.0 product. Supply numeric tolerances and
   invalid-input criteria. Check: known endpoint and intermediate signals meet
   those limits. Legacy 496/2482 counts do not establish every current input's accuracy.
 - [ ] **G9 — Output commissioning and failure behavior.** Hardware/application
@@ -66,7 +65,7 @@ deliverable is supplied and its acceptance check passes.
 - [ ] **G10 — Fresh-install rehearsal on shipping software.** Documentation/QA:
   have a person unfamiliar with Modulink follow these pages on an empty site.
   Record every intervention and capture final UI screenshots with secrets removed.
-  Include Indi Wi-Fi, current and legacy Indi LoRa, Agri, Falcon, and Irrigation
+  Include current and legacy Indi LoRa, Agri, Falcon, and Irrigation
   where supported. Check: all applicable steps in the installation record pass.
   Some workflows have current source and retained browser evidence, but the
   required fresh-install rehearsals and acceptance checklist are not complete.
@@ -86,7 +85,7 @@ deliverable is supplied and its acceptance check passes.
   database backup alone does not cover the complete station.
 - [ ] **G13 — Support and recovery route.** Operations owner: publish the actual
   contact address/number, support hours, required diagnostic bundle, and escalation
-  method. Include unreachable Indi Wi-Fi recovery and lost-admin access. Check:
+  method. Include lost-admin access and terminal recovery. Check:
   the operator can raise an actionable request without knowing an engineer personally.
 - [ ] **G14 — Illustrated installation pack.** Documentation/hardware owner:
   provide annotated photographs of supplied units, connectors, label locations,
