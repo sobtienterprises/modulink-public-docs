@@ -1,6 +1,6 @@
 # Operate Industrial Equipment
 
-Use this workflow for Indi Wi-Fi or Indi LoRa after commissioning is complete.
+Use this workflow for Indi LoRa after commissioning is complete.
 
 ## 1. Check terminal status
 

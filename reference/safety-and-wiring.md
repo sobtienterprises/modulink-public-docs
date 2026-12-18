@@ -3,7 +3,7 @@
 ## Scope of these wiring examples
 
 These examples come from the July industrial installation manual. They apply to
-the four-conductor, 22 AWG harness supplied with the documented Indi Wi-Fi and
+the four-conductor, 22 AWG harness supplied with documented
 Indi LoRa (Legacy) installations. Confirm the harness against the unit's wiring
 drawing before use. They are not a pinout for the current Indi LoRa or Agri.
 
@@ -49,7 +49,6 @@ cordset can be a supply return. These are different cables. Label both ends.
 5. Check the supply voltage and polarity before connecting power to the terminal.
 6. Apply power and check for normal operation.
 
-The current Indi Wi-Fi product information also describes 12 VDC operation.
 These 24 VDC sensor examples do not establish compatibility at 12 VDC. In
 particular, the flow sensor below requires 18–30 VDC.
 
@@ -112,7 +111,7 @@ Have the installer review existing PLC or panel connections before changing the 
 
 Indi LoRa's relay driver is not a dry contact. Use an approved external relay.
 Its analog output selects one mode: 4–20 mA or 0–10 V. It does not power the load.
-Indi Wi-Fi's H-bridge and Agri's latching-valve output require compatible loads.
+Agri's latching-valve output requires compatible loads.
 
 Do not connect an output without its product-specific drawing, current limits,
 and approved load specification. A software state does not prove a valve moved,

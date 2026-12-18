@@ -98,7 +98,7 @@ current source.
 
 On the legacy hardware described in the manual, 496 and 2482 are starting ADC
 counts at 4 mA and 20 mA. They are not universal. Rev E specifies these
-defaults for the documented Indi Wi-Fi and legacy LoRa boards; a calibrator is
+defaults for the documented legacy Rev E LoRa boards; a calibrator is
 optional for precision verification. Earlier forms used 480 and 2400 on the
 applicable legacy path. Compare the process reading with an independent
 reference and record whether a precision check was done. Do not adjust

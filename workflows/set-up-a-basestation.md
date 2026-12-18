@@ -30,8 +30,6 @@ For Wi-Fi on the Raspberry Pi OS desktop:
 3. Select the site Wi-Fi network. Enter its password and connect.
 4. Confirm that the desktop shows a network connection.
 
-Use the same local network as the Indi Wi-Fi terminals. Guest Wi-Fi or client
-isolation can prevent devices from communicating even when each has internet access.
 Give the network owner the [network requirements](../reference/network-and-access.md).
 
 ## 2. Record a stable address
@@ -112,5 +110,4 @@ An empty dashboard is normal before terminals and application instances are adde
 A missing application requires installation or licensing support; adding sensors
 will not make that application appear.
 
-Next: [Connect Indi Wi-Fi](connect-indi-wifi.md) or
-[Connect a LoRa terminal](connect-lora-terminal.md).
+Next: [Connect a LoRa terminal](connect-lora-terminal.md).

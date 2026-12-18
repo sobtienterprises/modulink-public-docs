@@ -9,9 +9,8 @@ itself mean commissioning is complete.
 ## Before you start
 
 Sign in as an Operator or Admin. Have the approved product/profile mapping from
-the installation handover. Use a 12-character MAC address for Indi Wi-Fi and a
-16-character DevEUI for LoRa terminals. Remove separators from the MAC address
-and use lowercase hexadecimal characters.
+the installation handover. Use a 16-character DevEUI for LoRa terminals.
+Remove separators and use lowercase hexadecimal characters.
 
 For a LoRa terminal, complete [radio registration](connect-lora-terminal.md) as well.
 Adding a Modulink record does not establish a LoRaWAN join.
