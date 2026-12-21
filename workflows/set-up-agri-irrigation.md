@@ -1,150 +1,119 @@
 # Set Up Agri Irrigation
 
-Use this workflow to prepare an Agri station for monitoring. It does not open a
-valve or start automatic control.
+Use this 4-step guided workflow to prepare an **R6 Class A** Agri terminal for
+soil-tension monitoring and optional latching-valve control. Completing setup
+does not open a valve or start automatic watering.
 
-## Steps
+## Farm, Block, Point & Navigation
 
-1. **Set up the Agri inputs.** Open **Devices**, select the Agri terminal, open
-   **Sensor Settings**, and select **Set up sensor inputs**. The terminal
-   provides three Watermark resistance inputs, one DS18B20 temperature input,
-   and diagnostic streams such as battery, reservoir-rail, and coil-pulse
-   current. If no Agri terminal is offered, check its profile, firmware, and
-   latest report in **Devices**. Return to **Irrigation → Setup** and select
-   **Check again**.
+Modulink Agri organizes sites using a canonical 3-level hierarchy (`Farm -> Block -> Point`):
 
-2. **Select the Watermark and temperature inputs.** Open **Devices**, select
-   the Agri terminal, and open **Sensor Settings**. If the Watermark settings
-   are already saved, select **Edit Watermark sensors**.
-   Configure WM1, WM2, and WM3 as separate soil-tension sensors. For this Agri
-   terminal, the form selects the temperature input on port **0x13** when
-   exactly one matching stream is available. Check that each Watermark uses
-   the DS18B20 input before saving. Temperature compensation uses temperature
-   to improve the soil-tension calculation. This choice does not change where
-   the DS18B20 is physically installed. If the input is missing or unclear,
-   choose the correct source before saving.
+- **Farm** — the operation, timezone, preferred units (`cb`/`kPa`, US/Metric),
+  and language (English / Español).
+- **Block** — a management area with a crop preset, soil texture preset, and
+  shared comfort-band thresholds. A 1-point Block auto-collapses straight into
+  **Monitor & Water**; multi-point Blocks display a horizontal Point switcher
+  strip.
+- **Point** — an individual R6 Agri field terminal with 1–3 Watermark 200SS
+  probes, an optional DS18B20 temperature probe, and an optional latching valve.
 
-   ![The new Watermark setup form already has DS18B20 temperature selected for WM1 and WM2.](../assets/screenshots/agri-watermark-default-ds18b20.png)
+The Agri workspace uses **4+1 navigation**: **Today · Blocks · Watering ·
+Activity · Settings**, with **$0 Core** and **Devices** always reachable.
 
-   <a href="https://sobtienterprises.github.io/modulink-public-docs/assets/screenshots/agri-watermark-default-ds18b20.png" target="_blank" rel="noopener">Open full-size image</a>
+## $0 Core vs. Paid Agri (Irrigation Intelligence)
 
-   *The form selects the onboard DS18B20 when it is the only temperature input on that terminal. Check all three rows, then save. The next image shows the lower part of the form.*
+| Capability | $0 Core (permanently free) | Paid Agri (Irrigation Intelligence) |
+| --- | --- | --- |
+| Live soil-tension readings & telemetry history | Included | Included |
+| Manual timed valve runs & unconditional **STOP** | Included | Included |
+| Weekly weekday schedules | Included | Included |
+| Root-zone depth workflows & Wetness-First charts | — | Included |
+| 48 h Rain-Skip & weather-aware advisories | — | Included |
+| Bounded Auto (Dry-Start) & soft soil-response checks | — | Included |
 
-   ![The lower part of Sensor Settings shows the DS18B20 selected for WM2 and WM3.](../assets/screenshots/agri-watermark-compensation-lower.png)
+If a paid license expires, history, manual timed runs, unconditional **STOP**,
+and weekly schedules remain permanently free in **$0 Core**.
 
-   <a href="https://sobtienterprises.github.io/modulink-public-docs/assets/screenshots/agri-watermark-compensation-lower.png" target="_blank" rel="noopener">Open full-size image</a>
+## 4-Step Guided Onboarding
 
-3. **Save and check the sensor setup.** Select **Save Watermark sensors**.
-   The form closes and the page shows a summary for WM1, WM2, and WM3, with
-   their temperature compensation settings. Use **Edit Watermark sensors**
-   when you want to change those settings.
+Open **Irrigation → Blocks** and select **Add Point** (or **New block**) to
+start the guided wizard. You do not need to register Core channels manually.
 
-   ![Saved Watermark summary shows WM1, WM2, and WM3 configured with DS18B20 temperature compensation.](../assets/screenshots/agri-watermark-saved-summary.png)
+### Step 1 — Confirm Hardware (QR / DevEUI & Live Frame Join)
 
-   <a href="https://sobtienterprises.github.io/modulink-public-docs/assets/screenshots/agri-watermark-saved-summary.png" target="_blank" rel="noopener">Open full-size image</a>
+1. Scan the terminal's QR code or enter the **DevEUI** printed on the enclosure
+   label.
+2. Wait for the wizard to confirm the terminal via a **live Basestation frame
+   receipt**.
 
-4. **Review estimated readings and corrections.** Without a selected
-   temperature input, the built-in WATERMARK 200SS calculation uses a 24 °C
-   reference, so its soil-tension result is marked **Estimated**. Estimated
-   means the value uses a reference in place of a temperature measurement.
-   New Irrigation inputs accept estimated readings by default. Keep this
-   setting unless the site requires a different policy. Keep any existing
-   choice to reject estimated readings.
+> **Hardware note:** The R6 Agri enclosure has **no external button**
+> (no external commissioning button) and only a **dim internal red LED** inside
+> the sealed housing. Do not try to confirm field join by watching an LED
+> outdoors — rely strictly on the live Basestation frame receipt shown in the
+> wizard.
 
-   ADC correction starts at **0**. Leave it at 0 unless a measured check and
-   the site's limits show a correction is needed. Calibration is optional. If
-   you calibrate, use measured values and the site's acceptance limits.
+### Step 2 — 15-Second Commissioning Window & Probe Check
 
-5. **Register the Agri sources in Core.** Open **Core → Channels** and use the
-   Agri checklist in [Register and Commission a Terminal](commission-a-terminal.md).
-   Register every supported source, the three derived soil-tension streams,
-   and the valve endpoint before choosing station inputs. The simple station
-   setup uses seven measurement inputs: three derived tensions, one
-   temperature role, and three diagnostics.
+During initial setup, the terminal uses a **15 s commissioning window** (15
+seconds) so live probe changes appear promptly while you check installation.
+After setup, production reporting returns to the standard battery-friendly
+cadence (15 min or longer; shorter intervals reduce 4× C-cell battery life).
 
-6. **Review and save the station.** Open **Irrigation setup**. You can also
-   open an existing zone and select **Add station**. Under **Set up an Agri
-   station**, select the terminal by name and enter a station name. If you
-   started from a zone, check the zone name shown in the form. Set
-   **Temperature sensor measures** to **Air temperature** or **Soil
-   temperature** to match the DS18B20's physical location. Select the normally
-   open or normally closed valve type from the approved installation record.
-   Review the seven inputs and suggested Core measurements, then select **Save
-   reviewed station**. The station list shows **Station inputs saved**. Select
-   the station name to open it. If an existing station is unassigned, select
-   **Review and resume station** and check its saved settings before changing
-   them. If the station already belongs to a zone, open it to review its saved
-   settings.
+1. Verify the auto-detected Watermark 200SS probes (1–3 installed probes).
+2. Choose the physical role of the DS18B20 temperature probe: **Soil
+   temperature** or **Air temperature**. If no temperature probe is installed or
+   reporting, the built-in WATERMARK 200SS calculation falls back to a 24 °C
+   reference and marks tension readings as **Estimated**.
+3. Complete the **3-item Watermark field checklist**:
+   - **Pre-soak / wet-dry cycle** — soak probes overnight before burial so
+     readings settle quickly.
+   - **Tight slurry contact** — seat each probe in mud slurry with zero air
+     pockets around the sensor.
+   - **Active root-zone placement (6–12 in from emitter)** — place probes 6–12
+     inches from an active emitter in the representative root zone and away from
+     direct fertilizer bands.
 
-   ![Irrigation setup lists Backyard and separates the Station inputs saved status from Create or choose a zone.](../assets/screenshots/agri-station-saved-setup.png)
+### Step 3 — Optional 1-Minute Live Valve Polarity Test
 
-   <a href="https://sobtienterprises.github.io/modulink-public-docs/assets/screenshots/agri-station-saved-setup.png" target="_blank" rel="noopener">Open full-size image</a>
+If a 2-wire DC latching valve is wired to the terminal, run the optional
+**1-minute polarity test**:
 
-7. **Put the station in a zone.** If you saved the station from a zone, it
-   already belongs to that zone. Check that its card appears there. Otherwise,
-   under **Create or choose a zone**, select an
-   existing zone, or select **New zone** and enter a name. If you do not know
-   the field, choose **No field**. You can add a field later. Select the new
-   zone, then select **Assign station**. The choice panel closes after the
-   assignment is saved. Check
-   that the station appears under the zone. Choosing or creating a zone does
-   not assign the station, and assignment does not open the valve.
+1. Start the short test pulse from the wizard (confirm the disclosure dialog).
+2. Check the irrigation line physically and answer: **“Did water physically start
+   and then stop?”** Confirm the pulse current reading (IPROPI, A) looks
+   consistent with the coil.
+3. If flow did not start/stop as expected, stop, inspect 2-wire polarity and
+   solenoid continuity in **Devices**, and retest.
+4. Select **Skip** if no valve is installed yet; the Point saves cleanly in
+   monitoring mode.
 
-   **Choose an existing zone**
+> **Honesty rule:** An electrical valve command, pulse acknowledgment, or
+> reported open/closed state is **not metered flow** and never proves water is
+> flowing through the pipe.
 
-   ![Choose a zone for Backyard panel, with Backyard selected and an Assign station button.](../assets/screenshots/agri-zone-choice.png)
+### Step 4 — Fast Block Setup
 
-   <a href="https://sobtienterprises.github.io/modulink-public-docs/assets/screenshots/agri-zone-choice.png" target="_blank" rel="noopener">Open full-size image</a>
+1. Pick an existing **Block** or enter a new **Block name** under your **Farm**.
+2. Choose a **Crop preset** (Avocado, Citrus, Wine Grape, Tree Nuts, or Custom).
+3. Choose a **Soil texture preset** (Sand / DG, Sandy Loam, Loam / Silt Loam, or
+   Clay Loam / Clay).
+4. Save the Point. New Points start safely in **Manual & Scheduled** (or
+   **Monitor Only** without a valve); no automatic watering starts on save.
 
-   ![Backyard station card under the Backyard zone; the device reports the valve closed.](../assets/screenshots/agri-zone-assigned.png)
+## R6 Class A Operating Notes
 
-   <a href="https://sobtienterprises.github.io/modulink-public-docs/assets/screenshots/agri-zone-assigned.png" target="_blank" rel="noopener">Open full-size image</a>
+- **Downlink wait:** Because R6 is a battery-powered **LoRaWAN Class A**
+  device, remote OPEN and STOP commands wait for the terminal's next check-in
+  receive window (~15 min production cadence).
+- **On-device failsafes:** 60-min communication watchdog auto-close, 12-hr
+  maximum open ceiling, and `< 4.4 V` reserve-battery auto-close.
+- **No metered flow:** Electrical state and coil-pulse current confirm solenoid
+  actuation attempts only; elapsed runtime is never reported as measured volume.
 
-   **Create a new zone**
+## Next Steps
 
-   ![New zone form with a Zone name box, No field option, and Create button.](../assets/screenshots/agri-backyard-zone-form.png)
+- Operate valves safely: [Operate Irrigation](operate-irrigation.md)
+- Low-level device inspection and recovery: [Register and Commission a Terminal](commission-a-terminal.md)
+- Installation limits and records: [Self-install Readiness](../reference/self-install-gaps.md) and [Installation Record](../reference/installation-record.md)
 
-   <a href="https://sobtienterprises.github.io/modulink-public-docs/assets/screenshots/agri-backyard-zone-form.png" target="_blank" rel="noopener">Open full-size image</a>
-
-   ![Backyard zone selected in the assignment panel. Select Assign station to place the station in the zone.](../assets/screenshots/agri-backyard-zone-selected.png)
-
-   <a href="https://sobtienterprises.github.io/modulink-public-docs/assets/screenshots/agri-backyard-zone-selected.png" target="_blank" rel="noopener">Open full-size image</a>
-
-   ![The Backyard station appears under the Backyard zone after assignment; the device reports the valve closed.](../assets/screenshots/agri-backyard-zone-assigned.png)
-
-   <a href="https://sobtienterprises.github.io/modulink-public-docs/assets/screenshots/agri-backyard-zone-assigned.png" target="_blank" rel="noopener">Open full-size image</a>
-
-8. **Check the saved settings.** A new station starts in monitoring mode.
-   **Measurement inputs** and **Station settings** show summaries. Use **Edit
-   inputs**, **Edit name and location**, **Edit valve setting**, or **Change
-   zone** to make a change. **Cancel** keeps the saved settings. You do not need
-   to repeat setup on each visit.
-
-   Leave unknown crop, soil, depth, and strategy values unset. **Advanced farm
-   setup** is optional. If you use it, you can leave the operation name blank,
-   but you must select the site’s time zone. You do not need Advanced farm
-   setup to monitor this station.
-
-9. **Check readings.** In the station, check the three soil-tension readings,
-   temperature, diagnostics, timestamps, and reading quality. Confirm that the
-   temperature role matches the DS18B20's physical location. This Agri terminal
-   reports no more often than every 15 seconds. A shorter requested interval
-   will not make readings arrive sooner. Check the last report time before
-   relying on a reading.
-
-   ![Backyard shows three Watermark readings, air temperature, battery voltage, and the reported valve state after setup.](../assets/screenshots/agri-backyard-live-readings.png)
-
-   <a href="https://sobtienterprises.github.io/modulink-public-docs/assets/screenshots/agri-backyard-live-readings.png" target="_blank" rel="noopener">Open full-size image</a>
-
-   *This example uses the DS18B20 as an air temperature sensor. WM1, WM2, and
-   WM3 have no depths set. No irrigation program is enabled.*
-
-For valve operation, follow the site's approved procedure and use a compatible
-latching valve. A command or reported valve state alone does not prove that
-water is flowing. See [Operate Irrigation](operate-irrigation.md).
-
-For installation limits, see
-[Self-install Readiness](../reference/self-install-gaps.md) and the
-[Installation Record](../reference/installation-record.md).
-
-Last reviewed: 2026-09-30.
+Last reviewed: 2026-12-21.
